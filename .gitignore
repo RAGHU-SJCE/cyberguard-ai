@@ -24,3 +24,5 @@ generate_flowchart.py
 zip_code.py
 convert_to_pdf.ps1
 extracted_logo.png
+create_sop.py
+convert_sop_to_pdf.ps1
