@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard AI - Smart Threat Detection</title>
+    <meta name="description" content="Premium AI-powered cybersecurity tool that detects phishing and spam threats instantly.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+        <a href="#" class="navbar-brand">
+            <div class="navbar-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div>
+                <div class="navbar-title">CyberGuard AI</div>
+                <div class="navbar-subtitle">Intelligent Protection</div>
+            </div>
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="#analyzer" class="active">Scanner</a></li>
+            <li><a href="#metrics">AI Performance</a></li>
+            <li><a href="#dataset-section">Training Data</a></li>
+            <li><a href="#recommendations">Next Steps</a></li>
+        </ul>
+        <div class="navbar-status">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════════ MAIN CONTENT ═══════════ -->
+<main class="main-content">
+
+    <!-- ─── HERO / ANALYZER SECTION ─── -->
+    <section class="analyzer-section" id="analyzer">
+        <div class="section-header center-align">
+            <div class="section-tag">Real-Time Protection</div>
+            <h1 class="section-title">Spot Phishing & Spam Instantly</h1>
+            <p class="section-desc">Unsure about an email or text? Paste it below. Our Artificial Intelligence acts as a digital bodyguard, reading the text and identifying hidden scams or spam in milliseconds.</p>
+        </div>
+
+        <div class="card analyzer-card premium-glow">
+            <div class="input-group">
+                <textarea id="messageInput" placeholder="Paste a suspicious email, text message, or alert here...&#10;&#10;Example: URGENT! Your bank account has been locked. Click here to verify your identity immediately: http://secure-bank.com/verify&#10;&#10;Tip: Press Ctrl+Enter to scan instantly"></textarea>
+            </div>
+
+            <div class="controls-row">
+                <select class="model-select" id="modelSelect">
+                    <option value="naive_bayes">Standard AI Scanner (Naive Bayes)</option>
+                    <option value="svm">Advanced AI Scanner (SVM)</option>
+                </select>
+                <button class="btn-primary" id="analyzeBtn" onclick="analyzeMessage()">
+                    <span id="analyzeBtnText">Scan for Threats</span>
+                    <div class="spinner" id="analyzeSpinner" style="display:none;"></div>
+                </button>
+                <button class="btn-secondary" onclick="clearResult()">Clear</button>
+                <button class="btn-secondary" onclick="loadRandomSample()">Try a Sample</button>
+            </div>
+
+            <!-- Result Container -->
+            <div class="result-container" id="resultContainer">
+                <div class="result-card" id="resultCard">
+                    <div class="result-header" id="resultHeader">
+                        <div>
+                            <div class="result-label" id="resultLabel"></div>
+                            <div class="result-model-text" id="resultModel"></div>
+                        </div>
+                        <div class="result-confidence" id="resultConfidence"></div>
+                    </div>
+                    <div class="result-body">
+                        <div class="threat-label-small">Risk Level</div>
+                        <div class="threat-bar">
+                            <div class="threat-bar-fill" id="threatBarFill" style="width:0%;"></div>
+                        </div>
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Status</div>
+                                <div class="detail-value" id="resultThreat">—</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Scam Probability</div>
+                                <div class="detail-value" id="resultSpamProb">—</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">AI Conclusion</div>
+                                <div class="detail-value" id="resultPrediction">—</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">How the AI saw it (Cleaned Text)</div>
+                                <div class="detail-value code-value" id="resultPreprocessed">—</div>
+                            </div>
+                        </div>
+                        <div class="word-impacts" id="wordImpacts"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Messages -->
+        <div class="card glass-panel" style="margin-top:2rem;">
+            <h3 class="card-title">Test the AI with Examples</h3>
+            <p class="card-subtitle">Click any message to automatically load it into the scanner above.</p>
+            <div class="samples-grid" id="samplesGrid">
+                <div class="sample-group phishing" id="phishingSamples">
+                    <h4>⚠️ Malicious (Phishing / Spam)</h4>
+                </div>
+                <div class="sample-group safe" id="safeSamples">
+                    <h4>✅ Normal (Safe Messages)</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── DISCUSSION QUESTIONS ─── -->
+    <div class="question-card">
+        <h4>🎓 Food for Thought (Discussion Topics)</h4>
+        <ul>
+            <li><strong>How it works:</strong> Why is the "Standard AI Scanner" (Naive Bayes) so good at quickly reading and sorting text messages?</li>
+            <li><strong>Safety first:</strong> Is it better for the AI to accidentally flag a safe message as spam, or accidentally let a phishing scam into your inbox? (Precision vs. Recall)</li>
+            <li><strong>Finding clues:</strong> How does the AI know that the word "urgent" is a big red flag, but the word "the" isn't important? (TF-IDF Vectorization)</li>
+            <li><strong>The future:</strong> Scammers are getting smarter. How could we upgrade this AI to catch completely new, never-before-seen tricks?</li>
+        </ul>
+    </div>
+
+    <!-- ─── MODEL METRICS SECTION ─── -->
+    <section id="metrics" style="margin-top:4rem;">
+        <div class="section-header center-align">
+            <div class="section-tag">Behind the Scenes</div>
+            <h2 class="section-title">How Smart is the AI?</h2>
+            <p class="section-desc">We test our AI to ensure it's making the right choices. Here are its report cards, using industry-standard tech terms.</p>
+        </div>
+
+        <!-- Metric Stat Cards -->
+        <div class="grid-4" id="statsGrid" style="margin-bottom:2rem;">
+            <div class="card stat-card cyan hover-lift">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value cyan" id="statAccuracy">—</div>
+                <div class="stat-label" title="Percentage of total correct predictions">Overall Accuracy</div>
+            </div>
+            <div class="card stat-card blue hover-lift">
+                <div class="stat-icon">🛡️</div>
+                <div class="stat-value blue" id="statPrecision">—</div>
+                <div class="stat-label" title="When it cries wolf, how often is it right?">Threat Accuracy (Precision)</div>
+            </div>
+            <div class="card stat-card green hover-lift">
+                <div class="stat-icon">🔍</div>
+                <div class="stat-value green" id="statRecall">—</div>
+                <div class="stat-label" title="Out of all real threats, how many did it catch?">Catch Rate (Recall)</div>
+            </div>
+            <div class="card stat-card purple hover-lift">
+                <div class="stat-icon">⚖️</div>
+                <div class="stat-value purple" id="statF1">—</div>
+                <div class="stat-label" title="The balance between Precision and Recall">Balance Score (F1)</div>
+            </div>
+        </div>
+
+        <!-- Model Comparison Table -->
+        <div class="card glass-panel" style="margin-bottom:2rem;">
+            <h3 class="card-title">Comparing the AI Engines</h3>
+            <p class="card-subtitle">We built two different "brains" for this tool. Let's see which one performs better.</p>
+            <div class="table-responsive">
+                <table class="comparison-table" id="comparisonTable">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left;">Test Type</th>
+                            <th>Standard AI (Naive Bayes)</th>
+                            <th>Advanced AI (SVM)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Confusion Matrix + ROC -->
+        <div class="grid-2">
+            <div class="card glass-panel">
+                <h3 class="card-title">The Accuracy Grid (Confusion Matrix)</h3>
+                <p class="card-subtitle">A detailed breakdown of exactly where the AI was right and where it made mistakes.</p>
+                <div class="cm-grid" id="confusionMatrix">
+                    <div class="cm-header"></div>
+                    <div class="cm-header">AI Says: Safe</div>
+                    <div class="cm-header">AI Says: Scam</div>
+                    <div class="cm-header" style="text-align:right;">Actually Safe</div>
+                    <div class="cm-cell tn" id="cmTN">—<span class="cm-cell-label">Correctly Safe</span></div>
+                    <div class="cm-cell fp" id="cmFP">—<span class="cm-cell-label">False Alarm</span></div>
+                    <div class="cm-header" style="text-align:right;">Actually Scam</div>
+                    <div class="cm-cell fn" id="cmFN">—<span class="cm-cell-label">Missed Threat</span></div>
+                    <div class="cm-cell tp" id="cmTP">—<span class="cm-cell-label">Correctly Caught</span></div>
+                </div>
+            </div>
+
+            <div class="card glass-panel">
+                <h3 class="card-title">Performance Chart (ROC Curve)</h3>
+                <p class="card-subtitle">Shows how well the AI separates safe messages from scams. Higher lines are better.</p>
+                <div class="chart-container">
+                    <canvas id="rocChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Words -->
+        <div class="grid-2" style="margin-top:2rem;">
+            <div class="card glass-panel">
+                <h3 class="card-title" style="color:var(--red);">🚨 Top Red Flags</h3>
+                <p class="card-subtitle">Words that make the AI highly suspicious.</p>
+                <div id="spamWords"></div>
+            </div>
+            <div class="card glass-panel">
+                <h3 class="card-title" style="color:var(--green);">✅ Top Green Flags</h3>
+                <p class="card-subtitle">Words that usually mean the message is safe.</p>
+                <div id="safeWords"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── DATASET SECTION ─── -->
+    <section id="dataset-section" style="margin-top:4rem;">
+        <div class="section-header center-align">
+            <div class="section-tag">Learning Materials</div>
+            <h2 class="section-title">What the AI Learned From</h2>
+            <p class="section-desc">An AI is only as smart as the examples it studies. We trained our system on a massive library of real-world text messages.</p>
+        </div>
+
+        <div class="dataset-info premium-glow">
+            <div class="dataset-info-icon">📚</div>
+            <div>
+                <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.5rem;">The Training Library</h3>
+                <p>
+                    We used <strong id="dataTotal">5,574</strong> real text messages to teach the AI what normal conversations look like versus what scams look like.<br>
+                    <span style="opacity: 0.8; font-size: 0.9em;">(Source: <a href="https://archive.ics.uci.edu/ml/datasets/sms+spam+collection" target="_blank">UCI Machine Learning Repository</a>)</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card glass-panel">
+                <h3 class="card-title">Message Breakdown</h3>
+                <p class="card-subtitle">Most messages are safe, making scams harder to spot!</p>
+                <div class="chart-container" style="height:240px;">
+                    <canvas id="datasetChart"></canvas>
+                </div>
+            </div>
+            <div class="card glass-panel">
+                <h3 class="card-title">How We Clean the Text (Preprocessing)</h3>
+                <p class="card-subtitle">AI can't read like humans. We have to simplify the text for it first.</p>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">1</div>
+                    <div class="pipeline-text">Make all letters lowercase so "FREE" and "free" look the same.</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">2</div>
+                    <div class="pipeline-text">Swap real website links with the tag <code>[LINK]</code>.</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">3</div>
+                    <div class="pipeline-text">Swap real emails with the tag <code>[EMAIL]</code>.</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">4</div>
+                    <div class="pipeline-text">Swap phone numbers with the tag <code>[PHONE]</code>.</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">5</div>
+                    <div class="pipeline-text">Swap dollar amounts with the tag <code>[MONEY]</code>.</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">6</div>
+                    <div class="pipeline-text">Remove confusing punctuation marks.</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">7</div>
+                    <div class="pipeline-text">Turn words into math numbers so the AI can calculate them (TF-IDF).</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── RECOMMENDATIONS ─── -->
+    <section id="recommendations" style="margin-top:4rem;">
+        <div class="section-header center-align">
+            <div class="section-tag">The Future</div>
+            <h2 class="section-title">Where We Go From Here</h2>
+            <p class="section-desc">This is just version 1.0. Here is how we plan to make CyberGuard even more powerful.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card rec-card cyan-border glass-panel hover-lift">
+                <h4 style="color:var(--cyan); font-size: 1.1rem; margin-bottom: 0.8rem;">🧠 Upgrade the "Brain"</h4>
+                <p>Instead of just counting suspicious words, we could use Advanced Deep Learning (like ChatGPT uses) to actually understand the <em>meaning</em> and context of a scam message.</p>
+            </div>
+            <div class="card rec-card purple-border glass-panel hover-lift">
+                <h4 style="color:var(--purple); font-size: 1.1rem; margin-bottom: 0.8rem;">✉️ Live Inbox Scanning</h4>
+                <p>Connect this tool directly to Gmail or Outlook so it automatically scans your emails as they arrive and moves scams straight to the trash.</p>
+            </div>
+            <div class="card rec-card green-border glass-panel hover-lift">
+                <h4 style="color:var(--green); font-size: 1.1rem; margin-bottom: 0.8rem;">🔍 Link Investigator</h4>
+                <p>Right now we just look at the text. We could upgrade the system to actually click the suspicious links in a safe environment and scan the websites they lead to.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+    <div class="footer-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin-right:6px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        CyberGuard AI
+    </div>
+    <p style="margin-top:12px;">Smart Phishing & Spam Protection</p>
+    <p style="margin-top:6px; opacity: 0.7;">Powered by Machine Learning and Natural Language Processing</p>
+</footer>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

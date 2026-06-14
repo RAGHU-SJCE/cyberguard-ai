@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+venv/
+env/
+.env
+
+# Large model files if you don't want them tracked (optional, but let's allow them since they're part of the core app)
+# models/
+
+# Zips
+*.zip
+
+# PDFs and PPTs if you only want code tracked
+*.pdf
+*.pptx
+*.docx
+
+# Report generation scripts (optional exclusion)
+build_documents.py
+design_ppt.py
+generate_ppt.py
+create_code_snippets.py
+generate_flowchart.py
+zip_code.py
+convert_to_pdf.ps1
+extracted_logo.png
